@@ -1,0 +1,14 @@
+# Claude
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+
+# 用户数据（不上传实际素材）
+input/*
+output/*
+logo/*
+!input/.gitkeep
+!output/.gitkeep
+!logo/.gitkeep

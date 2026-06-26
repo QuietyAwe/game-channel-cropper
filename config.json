@@ -1,0 +1,31 @@
+{
+    "channels": {
+        "小米渠道_游戏banner图": [1080, 608],
+        "233渠道_新版本宣传图": [640, 320],
+        "4399_宣传图": [984, 552],
+        "vivo_视频封面": [984, 554],
+        "好游快爆_1280x720": [1280, 720],
+        "TapTap与iOS_通用横图": [1920, 1080],
+        "TapTap_品牌专区图": [1920, 768],
+        "iOS与九游_通用竖图": [1080, 1920],
+        "B站_回流礼包封面": [750, 420],
+        "好游快爆_ICON": [256, 256],
+        "好游快爆_宣传图": [1020, 840],
+        "IOS_五图": [2736, 1260],
+        "九游_banner": [720, 405]
+    },
+    "logo": {
+        "ref_bg_width": 1900,
+        "ref_logo_width": 502,
+        "ref_logo_height": 98,
+        "ref_margin": 39,
+        "min_img_width": 500,
+        "min_img_height": 250
+    },
+    "output": {
+        "default_max_kb": 500,
+        "jpeg_quality_start": 95,
+        "jpeg_quality_min": 30,
+        "jpeg_quality_step": 5
+    }
+}
