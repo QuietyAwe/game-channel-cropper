@@ -1,50 +1,50 @@
 @echo off
 setlocal
-chcp 65001 >nul
-title 渠道版切图（带Logo）
+chcp 65001 >/dev/null
+title ��������ͼ����Logo��
 color 0A
 
 echo =================================================
-echo          图片批量处理工具 - 渠道版（带Logo）
+echo          ͼƬ������������ - �����棨��Logo��
 echo =================================================
 echo.
 
-echo [1/3] 正在检查环境...
-python --version >nul 2>&1
+echo [1/3] ���ڼ�黷��...
+python --version >/dev/null 2>&1
 if %errorlevel% neq 0 (
-    echo ❌ 错误：未检测到 Python，请先安装 Python 并添加到系统变量 PATH 中。
+    echo ����δ��⵽ Python�����Ȱ�װ Python �����ӵ�ϵͳ���� PATH �С�
     pause
     exit /b
 )
 
-echo [2/3] 正在检查依赖库 (Pillow)...
-python -c "from PIL import Image" >nul 2>&1
+echo [2/3] ���ڼ�������� (Pillow)...
+python -c "from PIL import Image" >/dev/null 2>&1
 if %errorlevel% neq 0 (
-    echo ⚠️ 未检测到 Pillow 库，正在尝试自动安装...
+    echo δ��⵽ Pillow �⣬���ڳ����Զ���װ...
     pip install Pillow -i https://pypi.tuna.tsinghua.edu.cn/simple
 )
 
-echo [3/3] 正在检查 Logo 目录...
+echo [3/3] ���ڼ�� Logo Ŀ¼...
 if not exist "logo\" (
     mkdir logo
     echo.
-    echo ⚠️ 警告：未找到 logo 文件夹，已为您自动创建。
-    echo ❌ 请将您的 logo 图片放入当前目录下的 logo 文件夹中，然后重新运行本程序！
+    echo ���棺δ�ҵ� logo �ļ��У���Ϊ���Զ�������
+    echo �뽫���� logo ͼƬ���뵱ǰĿ¼�µ� logo �ļ����У�Ȼ���������б�����
     echo.
     pause
     exit /b
 )
 
 echo.
-echo 正在执行批量切图（带Logo版本）...
+echo ����ִ��������ͼ����Logo�汾��...
 echo -------------------------------------------------
 python crop_images.py --add-logo
 echo -------------------------------------------------
 
 if %errorlevel% neq 0 (
-    echo ❌ 运行过程中出现错误，请检查上方的报错信息。
+    echo ���й����г��ִ��������Ϸ��ı�����Ϣ��
 ) else (
-    echo ✅ 任务完成！请查看 output 文件夹。
+    echo ������ɣ���鿴 output �ļ��С�
 )
 
 echo.
