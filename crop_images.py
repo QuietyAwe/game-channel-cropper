@@ -1,8 +1,13 @@
 import os
 import io
+import sys
 import json
 import argparse
 from PIL import Image, ImageOps
+
+# Windows 控制台 UTF-8 支持（解决 emoji 输出报错）
+if sys.platform == "win32":
+    sys.stdout.reconfigure(encoding="utf-8")
 
 # ---------------- 配置区 ----------------
 INPUT_DIR = "input"
